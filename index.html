@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिवाली की शुभकामनाएँ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --dark-bg: #0d021a;
+            --orange-glow: #ff7e01;
+            --text-color: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Tiro Devanagari Hindi', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--dark-bg);
+            background-image: radial-gradient(circle, #2a0b4d, var(--dark-bg) 70%);
+            color: var(--text-color);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+
+        .diwali-gif {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+            animation: glowing-diya 2s infinite ease-in-out, float-animation 4s infinite ease-in-out;
+            box-shadow: 0 0 15px var(--gold), 0 0 30px var(--orange-glow), 0 0 45px #ff4500;
+        }
+
+        @keyframes glowing-diya {
+            0%, 100% {
+                box-shadow: 0 0 15px var(--gold), 0 0 30px var(--orange-glow), 0 0 45px #ff4500;
+            }
+            50% {
+                box-shadow: 0 0 25px var(--gold), 0 0 50px var(--orange-glow), 0 0 70px #ff4500;
+            }
+        }
+
+        @keyframes float-animation {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .input-area {
+            margin-top: 30px;
+        }
+
+        .name-input {
+            width: 80%;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            color: var(--text-color);
+            font-size: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            box-shadow: 0 0 15px var(--gold);
+            transform: scale(1.05);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, var(--orange-glow), var(--gold));
+            color: #1a032d;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 165, 0, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 165, 0, 0.6);
+        }
+
+        .greeting-card {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .greeting-text {
+            font-family: 'Tiro Devanagari Hindi', serif;
+            font-size: 1.5rem;
+            line-height: 1.8;
+            text-shadow: 0 0 5px var(--gold), 0 0 10px var(--orange-glow);
+        }
+
+        #share-btn {
+            margin-top: 25px;
+            background: #25D366; /* WhatsApp Green */
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        #share-btn:hover {
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+        
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1.2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="diwali-audio" src="B.mp3" loop></audio>
+    <div class="fireworks-container"></div>
+
+    <div class="container">
+        <img src="A.gif" alt="Happy Diwali" class="diwali-gif">
+
+        <div class="input-area" id="input-section">
+            <h1 style="margin-bottom: 20px; text-shadow: 0 0 10px var(--gold);">अपना नाम लिखें</h1>
+            <input type="text" id="name" class="name-input" placeholder="यहाँ नाम दर्ज करें...">
+            <br>
+            <button class="btn" onclick="showWishes()">शुभकामनाएं देखें</button>
+        </div>
+
+        <div class="greeting-card" id="greeting-section">
+            <p class="greeting-text" id="personalized-greeting"></p>
+            <button class="btn" id="share-btn" onclick="shareOnWhatsApp()">दोस्त को भेजें</button>
+        </div>
+    </div>
+
+    <script>
+        // Start audio on first user interaction
+        document.body.addEventListener('click', () => {
+            document.getElementById('diwali-audio').play();
+        }, { once: true });
+
+        const inputSection = document.getElementById('input-section');
+        const greetingSection = document.getElementById('greeting-section');
+        const personalizedGreeting = document.getElementById('personalized-greeting');
+        let userName = '';
+
+        function showWishes() {
+            userName = document.getElementById('name').value;
+            if (!userName.trim()) {
+                alert("कृपया अपना नाम लिखें!");
+                return;
+            }
+
+            const greetingMessage = `🎉 ${userName} को दिवाली की हार्दिक शुभकामनाएँ! 🪔\n\nरौशनी, खुशियाँ और समृद्धि आपके जीवन को हमेशा रोशन करें।\n\n✨ शुभ दीपावली! ✨`;
+            personalizedGreeting.innerText = greetingMessage;
+
+            inputSection.style.display = 'none';
+            greetingSection.style.display = 'block';
+
+            // Trigger fireworks
+            launchFireworks();
+        }
+
+        function shareOnWhatsApp() {
+            const message = personalizedGreeting.innerText;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // --- Fireworks Animation ---
+        const fireworksContainer = document.querySelector('.fireworks-container');
+        
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            const color = `hsl(${Math.random() * 60 + 20}, 100%, 70%)`; // Shades of yellow, orange, red
+            particle.style.background = color;
+            
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+
+            const randomX = (Math.random() - 0.5) * 400;
+            const randomY = (Math.random() - 0.5) * 400;
+
+            particle.style.setProperty('--x', `${randomX}px`);
+            particle.style.setProperty('--y', `${randomY}px`);
+
+            fireworksContainer.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 1200);
+        }
+
+        function launchFireworks() {
+            // Launch multiple bursts
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.7; // Launch in upper 70%
+                    
+                    // Create a burst of particles
+                    for (let j = 0; j < 30; j++) {
+                        createParticle(x, y);
+                    }
+                }, i * 300);
+            }
+        }
+    </script>
+</body>
+</html>
